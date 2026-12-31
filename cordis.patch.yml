@@ -1,0 +1,30 @@
+# dsh-origin-local — DeepSeek Harness bundle patch
+#
+# Registers origin_mcp.py as a native dsh tool provider through the MCP client that
+# ships inside the dsh app package. Tools are exposed as mcp__origin_local__<tool>.
+#
+# ============ 安装前要改的两个地方 ============
+# 下面两行里 C:/Users/YOUR_NAME/.dsh-origin/... 是占位路径，请换成你自己机器上的：
+#   1. command  -> 装了 originpro 的 Python 解释器（建议用 venv 里的 python.exe）
+#   2. args 最后一行 -> origin_mcp.py 的完整路径
+# 路径请用正斜杠 / 。直接运行仓库里的 install.ps1 会自动帮你建 venv 并把这两处填好。
+#
+# Everything runs on the server's main thread on purpose: Origin's COM is
+# apartment-threaded, and a worker-thread COM call there fails to create pages.
+- insert:
+    - id: mcp-origin-local
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: origin_local
+        transport: stdio
+        command: 'C:/Users/YOUR_NAME/.dsh-origin/venv/Scripts/python.exe'
+        args:
+          - '-u'
+          - '-X'
+          - utf8
+          - 'C:/Users/YOUR_NAME/.dsh-origin/origin_mcp.py'
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUNBUFFERED: '1'
+        failOnStartupError: false
+        toolCallTimeoutMs: 300000

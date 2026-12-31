@@ -1,0 +1,23 @@
+{
+  "name": "dsh-origin-local",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness MCP bundle that drives OriginLab Origin through originpro (single-threaded COM).",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "origin",
+    "originpro",
+    "mcp",
+    "dsh",
+    "deepseek-harness",
+    "scientific-plotting"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.1 <0.4.0"
+  }
+}
